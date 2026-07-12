@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>⌚ Soat Ma'lumotlari</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#050505;
+    overflow:hidden;
+}
+
+/* Animatsiyali fon */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:linear-gradient(#2563eb,#00e5ff);
+    border-radius:50%;
+    top:-250px;
+    left:-250px;
+    filter:blur(120px);
+    animation:move1 10s infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:650px;
+    height:650px;
+    background:linear-gradient(#ff0066,#ff9800);
+    border-radius:50%;
+    bottom:-250px;
+    right:-250px;
+    filter:blur(120px);
+    animation:move2 10s infinite alternate;
+}
+
+@keyframes move1{
+    from{transform:translate(0,0);}
+    to{transform:translate(120px,80px);}
+}
+
+@keyframes move2{
+    from{transform:translate(0,0);}
+    to{transform:translate(-120px,-80px);}
+}
+
+/* Kartochka */
+
+.card{
+    position:relative;
+    width:700px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+    padding:45px;
+    color:white;
+    z-index:10;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+    animation:show .7s;
+}
+
+@keyframes show{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.title{
+
+    text-align:center;
+    font-size:35px;
+    margin-bottom:35px;
+
+}
+
+.info{
+
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:18px;
+    margin-bottom:20px;
+    align-items:center;
+
+}
+
+.label{
+
+    color:#9ca3af;
+    font-weight:bold;
+
+}
+
+.value{
+
+    background:rgba(255,255,255,.08);
+    padding:12px 18px;
+    border-radius:10px;
+    transition:.3s;
+
+}
+
+.value:hover{
+
+    transform:translateX(8px);
+    background:rgba(255,255,255,.15);
+
+}
+
+/* Tugmalar */
+
+.buttons{
+
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:40px;
+
+}
+
+.btn{
+
+    text-decoration:none;
+    color:white;
+    padding:14px 28px;
+    border-radius:12px;
+    font-weight:bold;
+    transition:.35s;
+
+}
+
+.back{
+    background:#2563eb;
+}
+
+.back:hover{
+
+    background:#1d4ed8;
+    transform:translateY(-4px);
+
+}
+
+.edit{
+
+    background:#16a34a;
+
+}
+
+.edit:hover{
+
+    background:#15803d;
+    transform:translateY(-4px);
+
+}
+
+.delete{
+
+    background:#dc2626;
+
+}
+
+.delete:hover{
+
+    background:#b91c1c;
+    transform:translateY(-4px);
+
+}
+
+.watch{
+
+    font-size:70px;
+    text-align:center;
+    animation:rotate 4s infinite ease-in-out;
+
+}
+
+@keyframes rotate{
+
+    0%{transform:rotate(0deg);}
+    50%{transform:rotate(15deg);}
+    100%{transform:rotate(0deg);}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <div class="watch">⌚</div>
+
+    <h1 class="title">WatchHub</h1>
+
+    <div class="info">
+        <div class="label">⌚ Nomi</div>
+        <div class="value">{{ timer.watch_name }}</div>
+    </div>
+
+    <div class="info">
+        <div class="label">⚙ Mexanizm</div>
+        <div class="value">{{ timer.mechanism_type }}</div>
+    </div>
+
+    <div class="info">
+        <div class="label">🌍 Vaqt zonasi</div>
+        <div class="value">{{ timer.time_zone }}</div>
+    </div>
+
+    <div class="info">
+        <div class="label">💰 Narxi</div>
+        <div class="value">${{ timer.price_USD }}</div>
+    </div>
+
+    <div class="info">
+        <div class="label">📅 Chiqarilgan sana</div>
+        <div class="value">{{ timer.release_date }}</div>
+    </div>
+
+    <div class="buttons">
+
+        <a href="{% url 'list' %}" class="btn back">
+            ⬅ Orqaga
+        </a>
+
+        <a href="{% url 'update' timer.id %}" class="btn edit">
+            ✏ O'zgartirish
+        </a>
+
+        <a href="{% url 'delete' timer.id %}" class="btn delete">
+            🗑 O'chirish
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

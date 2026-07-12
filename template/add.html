@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⌚ Soat Qo'shish</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+        }
+
+        .container{
+            width:100%;
+            max-width:600px;
+            background:#ffffff;
+            border-radius:20px;
+            padding:40px;
+            box-shadow:0 25px 60px rgba(0,0,0,.25);
+            animation:show .6s ease;
+        }
+
+        @keyframes show{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        h2{
+            text-align:center;
+            color:#0f172a;
+            margin-bottom:10px;
+            font-size:32px;
+        }
+
+        p.subtitle{
+            text-align:center;
+            color:#64748b;
+            margin-bottom:35px;
+        }
+
+        form p{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:7px;
+            font-weight:600;
+            color:#334155;
+        }
+
+        input,
+        select,
+        textarea{
+            width:100%;
+            padding:14px;
+            border:1px solid #cbd5e1;
+            border-radius:10px;
+            font-size:15px;
+            transition:.3s;
+            outline:none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus{
+            border-color:#2563eb;
+            box-shadow:0 0 0 4px rgba(37,99,235,.15);
+        }
+
+        ul.errorlist{
+            color:#dc2626;
+            list-style:none;
+            margin:6px 0;
+            font-size:14px;
+        }
+
+        .btn{
+            width:100%;
+            padding:15px;
+            margin-top:15px;
+            border:none;
+            border-radius:10px;
+            background:#2563eb;
+            color:white;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+            transform:translateY(-2px);
+        }
+
+        .btn:active{
+            transform:scale(.98);
+        }
+
+        .back{
+            display:block;
+            text-align:center;
+            margin-top:20px;
+            text-decoration:none;
+            color:#2563eb;
+            font-weight:bold;
+        }
+
+        .back:hover{
+            text-decoration:underline;
+        }
+
+        @media(max-width:600px){
+
+            .container{
+                padding:25px;
+            }
+
+            h2{
+                font-size:26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>⌚ Soat Qo'shish</h2>
+
+    <p class="subtitle">
+        WatchHub tizimiga yangi soat ma'lumotlarini kiriting.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn" type="submit">
+            💾 Saqlash
+        </button>
+
+    </form>
+
+    <a href="{% url 'list' %}" class="back">
+        ← Ro'yxatga qaytish
+    </a>
+
+</div>
+
+</body>
+</html>
